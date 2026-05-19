@@ -1,0 +1,422 @@
+<!DOCTYPE html><html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Decozhi Website</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #0d0d0d;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    header {
+      width: 100%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 1000;
+      backdrop-filter: blur(10px);
+      background: rgba(0,0,0,0.6);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 8%;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 700;
+      color: #39ff88;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 30px;
+      list-style: none;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: white;
+      transition: 0.3s;
+      font-weight: 500;
+    }
+
+    nav ul li a:hover {
+      color: #39ff88;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 8% 80px;
+      background:
+        linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.7)),
+        url('https://img.freepik.com/free-vector/paper-style-dynamic-lines-background_23-2149008629.jpg') center/cover;
+    }
+
+    .hero-content h1 {
+      font-size: 70px;
+      margin-bottom: 20px;
+      line-height: 1.1;
+    }
+
+    .hero-content h1 span {
+      color: #39ff88;
+    }
+
+    .hero-content p {
+      max-width: 700px;
+      margin: auto;
+      color: #ccc;
+      font-size: 18px;
+      line-height: 1.8;
+    }
+
+    .hero-buttons {
+      margin-top: 35px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 14px 30px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s ease;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: #39ff88;
+      color: black;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 30px rgba(57,255,136,0.4);
+    }
+
+    .btn-secondary {
+      border: 1px solid #39ff88;
+      color: #39ff88;
+    }
+
+    .btn-secondary:hover {
+      background: #39ff88;
+      color: black;
+    }
+
+    section {
+      padding: 100px 8%;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section-title h2 {
+      font-size: 42px;
+      margin-bottom: 10px;
+    }
+
+    .section-title p {
+      color: #aaa;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+    }
+
+    .product-card {
+      background: #141414;
+      border-radius: 25px;
+      overflow: hidden;
+      transition: 0.4s ease;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .product-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+    }
+
+    .product-content {
+      padding: 25px;
+    }
+
+    .product-content h3 {
+      margin-bottom: 10px;
+      font-size: 22px;
+    }
+
+    .product-content p {
+      color: #aaa;
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    .about {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 50px;
+      align-items: center;
+    }
+
+    .about img {
+      width: 100%;
+      border-radius: 30px;
+    }
+
+    .about-text h2 {
+      font-size: 45px;
+      margin-bottom: 20px;
+    }
+
+    .about-text p {
+      color: #bbb;
+      line-height: 1.9;
+      margin-bottom: 20px;
+    }
+
+    .testimonials {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .testimonial-card {
+      background: #151515;
+      padding: 30px;
+      border-radius: 25px;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .testimonial-card p {
+      color: #bbb;
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+
+    .testimonial-card h4 {
+      color: #39ff88;
+    }
+
+    .contact-box {
+      text-align: center;
+      background: linear-gradient(135deg,#111,#1c1c1c);
+      padding: 60px 30px;
+      border-radius: 30px;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .contact-box h2 {
+      font-size: 42px;
+      margin-bottom: 15px;
+    }
+
+    .contact-box p {
+      color: #bbb;
+      margin-bottom: 30px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      color: #888;
+    }
+
+    .whatsapp {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      width: 60px;
+      height: 60px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 28px;
+      color: white;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+      z-index: 1000;
+    }
+
+    @media(max-width: 768px){
+      .hero-content h1 {
+        font-size: 42px;
+      }
+
+      nav ul {
+        display: none;
+      }
+
+      .section-title h2,
+      .about-text h2,
+      .contact-box h2 {
+        font-size: 32px;
+      }
+    }
+  </style></head>
+<body>  <header>
+    <nav>
+      <div class="logo">DECOZHI.</div><ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#project">Proyek</a></li>
+    <li><a href="#about">Tentang</a></li>
+    <li><a href="#testimonials">Testimoni</a></li>
+    <li><a href="#contact">Kontak</a></li>
+  </ul>
+</nav>
+
+  </header>  <section class="hero" id="home">
+    <div class="hero-content">
+      <h1>WELCOME TO<br><span>WEBSITE DECOZHI</span></h1><p>
+    Decozhi adalah studio design grafis yang berdedikasi untuk menghadirkan solusi kreatif dan inovatif bagi klien kami.
+    Dengan tim desainer berpengalaman dan beragam keterampilan, kami menyediakan layanan desain yang mencakup branding, desain
+    logo, materi pemasaran, kemasan produk, dan banyak lagi.
+  </p>
+
+  <div class="hero-buttons">
+    <a href="#project" class="btn btn-primary">Lihat Project</a>
+    <a href="https://wa.me/6285640720209" class="btn btn-secondary">Hubungi Kami</a>
+  </div>
+</div>
+
+  </section>  <section id="project">
+    <div class="section-title">
+      <h2>Project Unggulan</h2>
+      <p>Design Graphic modern dan berkualitas premium</p>
+    </div><div class="project">
+
+  <div class="project-card">
+    <img src="https://i.pinimg.com/736x/dc/0c/f7/dc0cf7c1c7a9fe22b1e042e17392c683.jpg" alt="Hoodie">
+    <div class="project-content">
+      <h3>Hoodie Fiveone Store</h3>
+      <p>Setiap koleksi Decozhi dirancang dengan perhatian penuh terhadap detail, menggunakan material berkualitas dan teknik pengerjaan yang teliti.
+        Kami mengusung konsep desain yang timeless, elegan, dan minimalis, sehingga setiap produk dapat dikenakan dalam berbagai kesempatan—baik formal maupun kasual.</p>
+    </div>
+  </div>
+
+  <div class="project-card">
+    <img src="https://i.pinimg.com/736x/e1/ec/34/e1ec34a6b6762e3844b2a45564c9259c.jpg" alt="T-shirt">
+    <div class="project-content">
+      <h3>Meja Kayu Premium</h3>
+      <p>Meja elegan dengan material berkualitas tinggi dan tampilan modern.</p>
+    </div>
+  </div>
+
+  <div class="project-card">
+    <img src="https://i.pinimg.com/736x/f5/de/b0/f5deb0c203eff7502310a33052ab13fb.jpg" alt="T-shirt">
+    <div class="project-content">
+      <h3>Seven Two</h3>
+      <p>Kami mengutamakan kualitas bahan dan kenyamanan, sehingga setiap produk tidak hanya terlihat stylish, tetapi juga nyaman dipakai sepanjang hari.</p>
+    </div>
+  </div>
+
+  <div class="project-card">
+    <img src="https://i.pinimg.com/736x/f9/ed/50/f9ed50d3b82ed106141d646e1eaa67fc.jpg" alt="Sablon">
+    <div class="project-content">
+      <h3>Sablon DTF</h3>
+      <p>Sablon DTF (Direct to Film) adalah teknologi cetak modern yang memungkinkan desain dicetak langsung ke media film khusus,
+         kemudian dipindahkan ke kain menggunakan proses heat press. Metode ini menjadi solusi inovatif dalam dunia sablon karena menghasilkan cetakan yang tajam, detail, dan tahan lama.</p>
+    </div>
+  </div>
+
+</div>
+
+  </section>  <section id="about">
+    <div class="about">
+      <img src="https://i.pinimg.com/originals/5d/29/a6/5d29a63872d2fe174c62430198537649.jpg" alt="Marcandise"><div class="about-text">
+    <h2>Tentang Decozhi</h2>
+
+    <p>
+      Decozhi adalah brand fashion yang menghadirkan perpaduan antara keanggunan modern dan sentuhan artistik dalam setiap karya. Kami percaya bahwa pakaian bukan hanya sekadar busana,
+      tetapi juga bentuk ekspresi diri yang mencerminkan karakter, kepercayaan diri, dan keindahan setiap individu..
+    </p>
+
+    <p>
+      Kami berkomitmen untuk menciptakan pakaian yang tidak hanya indah dipandang, tetapi juga nyaman dikenakan. Dengan siluet yang modern dan sentuhan feminin,
+      Decozhi hadir untuk menemani perempuan dalam setiap momen penting mereka..
+    </p>
+
+    <a href="https://wa.me/6285640720209" class="btn btn-primary">Pesan Sekarang</a>
+  </div>
+</div>
+
+  </section>  <section id="testimonials">
+    <div class="section-title">
+      <h2>Testimoni</h2>
+      <p>Kepuasan pelanggan adalah prioritas kami</p>
+    </div><div class="testimonials">
+
+  <div class="testimonial-card">
+    <p>
+      “Design dari Decozhi sangat bagus dan kualitasnya premium. Sangat puas sekali.”
+    </p>
+    <h4>- Pelanggan</h4>
+  </div>
+
+  <div class="testimonial-card">
+    <p>
+      “Pengiriman cepat dan desain produk modern banget. Sangat recommended.”
+    </p>
+    <h4>- Pelanggan</h4>
+  </div>
+
+  <div class="testimonial-card">
+    <p>
+      “Kualitas bahannya sangat bagus,adem dipake,best pokoknya Decozhi.”
+    </p>
+    <h4>- Pelanggan</h4>
+  </div>
+
+</div>
+
+  </section>  <section id="contact">
+    <div class="contact-box">
+      <h2>Hubungi Kami</h2>
+      <p>Konsultasi dan pemesanan sekarang juga.</p><a href="https://wa.me/6285640720209" class="btn btn-primary">
+    WhatsApp Sekarang
+  </a>
+</div>
+
+  </section>  <footer>
+    © 2022 Decozhi. All Rights Reserved.
+  </footer>  <a href="https://wa.me/6285640720209" class="whatsapp">
+    ✆
+  </a></body>
+</html>
